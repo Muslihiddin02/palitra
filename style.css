@@ -1,0 +1,263 @@
+:root {
+  --ink: #1d1d1f;
+  --paper: #fafaf7;
+  --line: #e4e4de;
+  --muted: #6b6b66;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ---------- Верхняя панель ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hint {
+  flex: 1;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+kbd {
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #d0d0ca;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  white-space: nowrap;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: transparent;
+  border-color: #d0d0ca;
+}
+
+/* ---------- Полосы цвета ---------- */
+
+.palette {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.swatch {
+  flex: 1;
+  min-width: 0; /* иначе длинный текст растягивает колонку */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 12px 48px;
+  color: var(--text);
+  background: var(--color);
+  transition: background-color 0.4s ease, color 0.4s ease, flex-grow 0.3s ease;
+}
+
+.swatch:hover {
+  flex-grow: 1.2;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hex {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.rgb {
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.lock {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.hex:hover,
+.lock:hover,
+.lock[aria-pressed="true"] {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  opacity: 1;
+}
+
+.lock svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock .icon-locked,
+.lock[aria-pressed="true"] .icon-open {
+  display: none;
+}
+
+.lock[aria-pressed="true"] .icon-locked {
+  display: block;
+}
+
+/* ---------- Всплывающее сообщение ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  padding: 10px 18px;
+  font-size: 14px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Узкий экран: прячем подсказку ---------- */
+
+@media (max-width: 900px) {
+  .bar {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+/* ---------- Телефон: полосы идут сверху вниз ---------- */
+
+@media (max-width: 720px) {
+  .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .palette {
+    flex-direction: column;
+  }
+
+  .swatch {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+
+  .swatch:hover {
+    flex-grow: 1;
+  }
+
+  .info {
+    align-items: flex-start;
+  }
+
+  .rgb {
+    padding: 0 12px; /* как у кнопки с HEX, чтобы текст стоял ровно */
+  }
+
+  .hex {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
